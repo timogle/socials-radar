@@ -1,3 +1,4 @@
+import hmac
 import json
 import re
 from collections.abc import Mapping, Sequence
@@ -123,3 +124,49 @@ def send_template(
     if isinstance(response_id, str) and re.fullmatch(r"wamid\.[A-Za-z0-9_+/=-]{1,512}", response_id):
         return Accepted(response_id)
     return Ambiguous()
+
+
+def delivery_status(
+    config: WhatsAppConfig,
+    receipt: Accepted,
+    raw_body: bytes,
+    *,
+    signature: str,
+    app_secret: bytes,
+) -> str | None:
+    if not app_secret or not re.fullmatch(r"sha256=[0-9a-f]{64}", signature):
+        raise ValueError("Invalid webhook signature")
+
+    expected = "sha256=" + hmac.digest(app_secret, raw_body, "sha256").hex()
+    if not hmac.compare_digest(signature, expected):
+        raise ValueError("Invalid webhook signature")
+
+    try:
+        payload = json.loads(raw_body)
+        if payload["object"] != "whatsapp_business_account":
+            return None
+        entries = payload["entry"]
+        if not isinstance(entries, list):
+            raise TypeError
+        observed = set()
+        for entry in entries:
+            for change in entry["changes"]:
+                if change["field"] != "messages":
+                    continue
+                value = change["value"]
+                if value["metadata"]["phone_number_id"] != config.phone_number_id:
+                    continue
+                for status in value.get("statuses", ()):
+                    if (
+                        status.get("id") == receipt.message_id
+                        and status.get("recipient_id") == config.recipient
+                        and isinstance(status.get("status"), str)
+                    ):
+                        observed.add(status["status"])
+    except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
+        raise ValueError("Invalid WhatsApp webhook body") from None
+
+    return next(
+        (status for status in ("read", "delivered", "failed", "sent") if status in observed),
+        None,
+    )
