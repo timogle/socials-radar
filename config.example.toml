@@ -1,0 +1,26 @@
+[workspace]
+locale = "en"
+timezone = "UTC"
+
+[context]
+read_adapter = "choose-at-install"
+write_adapter = "choose-at-install"
+
+[models]
+bookmarks = "inherit-workspace-policy"
+event_extraction = "inherit-workspace-policy"
+ranking = "inherit-workspace-policy"
+research = "inherit-workspace-policy"
+
+[delivery]
+channels = []
+required_for_task_completion = []
+
+[delivery.whatsapp]
+api_version = "choose-supported-version"
+signal_template = "choose-approved-template"
+report_template = "choose-approved-template"
+language = "en"
+
+[schedule]
+enabled = false

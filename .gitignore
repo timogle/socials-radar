@@ -1,0 +1,12 @@
+.env*
+*.local.toml
+*.sqlite*
+*.db
+*.log
+*.zip
+*.pem
+*.key
+**/__pycache__/
+**/node_modules/
+**/dist/
+.venv/
