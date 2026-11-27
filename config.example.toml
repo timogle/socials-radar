@@ -12,6 +12,12 @@ event_extraction = "inherit-workspace-policy"
 ranking = "inherit-workspace-policy"
 research = "inherit-workspace-policy"
 
+[sources.reddit]
+enabled = false
+read_adapter = "choose-approved-connector"
+communities = []
+discover_subscriptions = false
+
 [delivery]
 channels = []
 required_for_task_completion = []

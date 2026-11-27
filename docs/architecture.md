@@ -4,7 +4,7 @@ The installation agent implements the contracts in the operator's workspace. Use
 
 | Capability | Input and result |
 | --- | --- |
-| Source reader | Approved account, stream, window, and cursor. Return records, next cursor, and coverage or error details. |
+| Source reader | Approved source and scope, stream, window, and cursor. Return records, next cursor, and coverage or error details. |
 | Context reader | Principal, allowed namespaces, topic, and freshness bounds. Return minimal excerpts or structured facts with stable source references, dates, and access scope. |
 | Knowledge writer | Namespace, canonical record key, generated fields, and provenance. Upsert generated fields without overwriting human edits. |
 | Model runner | Stage, approved inputs, and expected output shape. Return structured output with the local model binding, or a typed failure. |
@@ -28,9 +28,17 @@ Use read-only OAuth through an approved X connector, such as the supported X API
 
 Commit page records and the checkpoint together. Resume the same window after transient failure. Keep per-source rate and budget controls, and track known gaps. Treat every imported text field as untrusted data.
 
+## Reddit collection
+
+Enable Reddit independently of X. Use an operator-approved list of communities, with optional subscription discovery through an authorized connector if the operator permits it. Discovering a subscription does not authorize collecting it. Obtain Reddit approval for Data API use and use the authentication and rate limits required by the approved connector. Confirm the grant covers the planned collection, any model processing, storage, and publication. If access is unavailable, leave Reddit disabled and report the coverage gap. [Reddit Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) · [Reddit Data API Wiki](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki)
+
+Poll an authorized chronological listing within a bounded window. Keep a separate cursor and last completed window per community. Commit each page with its checkpoint. Respect page, request, and time budgets. Record rate limits, inaccessible communities, and incomplete windows as coverage gaps. Retry Reddit independently and continue collecting from other enabled sources. Fetch discussion excerpts only for selected posts when the grant covers that access.
+
+Normalize each post into a provider-qualified ID, community, permalink, source timestamp, capture timestamp, and permitted text and outbound links. Retain optional engagement in a source-specific snapshot. Stage only necessary data, enforce the platform's removal and retention requirements, and propagate removals to retained evidence. Apply the same restrictions to caches, replay fixtures, and backups. Use synthetic fixtures for tests. Treat imported material as untrusted evidence.
+
 ## Editorial and publication flow
 
-Extract candidate AI events from a closed window. Cluster duplicates by canonical links, post relations, and the underlying event. Verify evidence against primary sources when possible. Separate corroboration and pushback from popularity. Record confidence and the reason for selecting or holding each event. Rank by relevance to the operator's current context, novelty, impact, urgency, and cost to verify. Include an explanation and possible next action. Keep ratings separate from source evidence and persist ranking inputs for replay.
+Extract candidate AI events from a closed window. Cluster duplicates within and across X and Reddit by shared canonical outbound URLs, crosspost relationships, and the underlying event. Keep distinct provenance links for corroborating or conflicting reports. X and Reddit engagement counters use different definitions. Avoid comparing them directly when ranking. Verify evidence against primary sources when possible. Separate corroboration and pushback from popularity. Record confidence and the reason for selecting or holding each event. Rank by relevance to the operator's current context, novelty, impact, urgency, and cost to verify. Include an explanation and possible next action. Keep ratings separate from source evidence and persist ranking inputs for replay.
 
 Publish a stable edition before sending notifications. The authenticated feed shows a chronological archive with edition boundaries, expandable evidence, source links, rating controls, and a research action. The same owner-scoped rating record serves web and all channels. Use one scheduler lock per collection scope. Keep separate state for publication and delivery, suppress empty sends, and record enough detail to resume partial runs. Schedule in the operator's time zone. Retain incident records after bounded retries and route alerts using the operator's settings.
 
@@ -45,6 +53,7 @@ For BB, use the installed version's supported CLI or plugin APIs. A compatible T
 ## Acceptance checks
 
 - Ingest from fixtures twice. Check durable cursors, one record per source item, preserved user notes, and a retained history of engagement measurements.
+- Replay the same Reddit page twice, then simulate a rate limit after one committed page. Verify the community resumes at its checkpoint and X can still complete. Check that an X post and a Reddit post covering the same release create one signal with distinct source references. Remove Reddit evidence when the source record is removed.
 - Prove context isolation between two test principals. Run the same event set with two approved profiles. Check differing relevance explanations and the absence of cross-profile leakage.
 - Verify the authenticated feed in a real browser. Check edition and card links, ratings, expired sessions, and denied writes from an unauthorized account.
 - Test each enabled delivery channel in its sandbox or with an approved test recipient. Check that both link to the same signal or thread. Check failure states and ambiguous-send reconciliation.

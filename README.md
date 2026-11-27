@@ -1,6 +1,6 @@
 # Context Radar
 
-Context Radar is an agent installation kit for a personal AI research feed. Give the kit to an agent in your workspace. It builds a deployment around your X account, your approved work context, and your chosen delivery channels.
+Context Radar is an agent installation kit for a personal AI research feed. Give the kit to an agent in your workspace. It builds a deployment around your approved X and Reddit sources, work context, and chosen delivery channels.
 
 The kit includes the installation prompt, adapter contracts, an English-language BB Todo plugin, and a Python reference transport for WhatsApp Cloud API. Your agent implements and deploys the collector, analysis pipeline, and web app in your environment.
 
@@ -8,7 +8,7 @@ The kit includes the installation prompt, adapter contracts, an English-language
 
 - Import X bookmarks into your knowledge store with summaries, priorities, and links to relevant work.
 - Archive your X posts and available replies with timestamped engagement snapshots.
-- Turn available posts from your X subscriptions into deduplicated AI signals. Rank them using your approved projects, threads, notes, and feedback.
+- Turn available posts from your X subscriptions and approved Reddit communities into deduplicated AI signals. Enable either source independently. Rank them using your approved projects, threads, notes, and feedback.
 - Publish a private feed. Deliver signals and research summaries through Telegram, WhatsApp, or both. Both channels can link to the same authenticated feed.
 - From a signal, queue a normal-priority Todo and start a research thread. Get a delivery summary of up to 300 words. Read the full analysis in the thread. Close Todo after the required delivery confirmation.
 
