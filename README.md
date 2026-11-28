@@ -10,7 +10,7 @@ Context Radar finds early AI signals in the accounts and communities you choose,
 
 Send this to an agent with access to your workspace and this repository.
 
-> Set up Context Radar for me from https://github.com/con8ntent-jpg/context-radar. Read PROMPT.md first. Start with AI and use my approved projects, notes, and interests to rank signals. Ask me which X and Reddit sources to connect, what context you may use, and where to deliver results in Telegram. Use the model available in this workspace. Show me a sample signal and verify the first delivery before enabling 24/7 monitoring.
+> Set up Context Radar for me from https://github.com/timogle/X-radar. Read PROMPT.md first. Start with AI and use my approved projects, notes, and interests to rank signals. Ask me which X and Reddit sources to connect, what context you may use, and where to deliver results in Telegram. Use the model available in this workspace. Show me a sample signal and verify the first delivery before enabling 24/7 monitoring.
 
 Start in Claude Code, Codex, BB, or another coding agent that can read the repo, edit your workspace, and run setup commands. The [installation prompt](PROMPT.md) guides the agent through configuring or implementing the collector, ranking pipeline, scheduler, and private feed in your environment.
 
