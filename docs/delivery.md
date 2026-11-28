@@ -32,6 +32,12 @@ Telegram inline vote buttons display only the symbols. Explain their meaning in 
 
 ## Signal card interaction
 
+Use these screenshots from a mobile pilot with synthetic data as a layout reference for the web feed and Mini App.
+
+- [Collapsed card](assets/signal-card/collapsed.jpg) shows the chevron, title, and vote controls on one row.
+- [Expanded card](assets/signal-card/expanded.jpg) shows evidence, **View Source**, and **Research** below the title.
+- [Saved positive vote](assets/signal-card/helpful.jpg) shows the card and details with the vote controls removed.
+
 Start with a collapsed card. Use a chevron and the signal title as one disclosure button, with the vote buttons next to it. Keep the chevron visible in both states. Give the button the accessible name **Show Details** when collapsed and **Hide Details** when expanded. Expose the state with `aria-expanded` and associate the button with its panel. Put evidence, the relevance explanation, **View Source**, and **Research** inside the expanded panel.
 
 When the owner selects `+` in the web feed or Mini App, show the selected state immediately. Wait three seconds before saving the vote, and keep both controls visible during the delay. Hide both controls after the save succeeds. Keep the card and its disclosure button available. If focus is on a vote button when it disappears, move focus to the disclosure button. On failure, restore the vote controls and show an error. Use the saved positive vote on reload to keep the controls hidden. The bot's inline vote buttons follow the bot's own flow.
