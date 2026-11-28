@@ -1,28 +1,55 @@
 # Context Radar
 
-Context Radar is an agent installation kit for a personal AI research feed. Give the kit to an agent in your workspace. It builds a deployment around your approved X and Reddit sources, work context, and Telegram bot.
+**Your 24/7 personal radar for X and Reddit.**
 
-The kit includes the installation prompt, adapter contracts, and an English-language BB Todo plugin. Your agent implements and deploys the collector, analysis pipeline, and web app in your environment.
+Context Radar finds early AI signals in the accounts and communities you choose, then ranks them against your projects, research, and interests. Get a private feed and Telegram alerts that explain what happened, why it matters to you, and what you could do next.
 
-## What it sets up
+**Any model. Any topic. Any context.** Start with AI releases, research, and developer tools. Change the topic whenever your interests change. Use your preferred model and the context you approve, whether it lives in project files, agent threads, a Markdown vault, or a knowledge base.
 
-- Import X bookmarks into your knowledge store with summaries, priorities, and links to relevant work.
-- Archive your X posts and available replies with timestamped engagement snapshots.
-- Turn available posts from your X subscriptions and approved Reddit communities into deduplicated AI signals. Enable either source independently. Rank them using your approved projects, threads, notes, and feedback.
-- Publish a private feed. Deliver signals and research summaries through Telegram with links to the authenticated feed.
-- From a signal, queue a normal-priority Todo and start a research thread. Get a delivery summary of up to 300 words. Read the full analysis in the thread. Close Todo after the required delivery confirmation.
+## Quick start
 
-## Start here
+Send this to an agent with access to your workspace and this repository.
 
-1. Clone or download this repository into a workspace your agent can read.
-2. In BB or another agent host, open the project where you want to run Context Radar.
-3. Send the agent: “Read PROMPT.md and install Context Radar in this workspace. Start with discovery.”
-4. Connect only the accounts and sources you want to use. Supply credentials through your host's secure input or secrets manager. Start with a synthetic run and a limited live pilot before enabling the schedule.
+> Set up Context Radar for me from https://github.com/con8ntent-jpg/context-radar. Read PROMPT.md first. Start with AI and use my approved projects, notes, and interests to rank signals. Ask me which X and Reddit sources to connect, what context you may use, and where to deliver results in Telegram. Use the model available in this workspace. Show me a sample signal and verify the first delivery before enabling 24/7 monitoring.
 
-The [installation prompt](PROMPT.md) is the entry point. See [architecture](docs/architecture.md) for adapter contracts, [delivery](docs/delivery.md) for Telegram setup, and [example bindings](config.example.toml) for the decisions your agent records. GBrain, a Markdown vault, and an internal API are examples of knowledge stores. A backend can be used if it can meet the selected capability contract.
+Start in BB or another coding agent that can read the repo, edit your workspace, and run setup commands. The [installation prompt](PROMPT.md) guides the agent through configuring or implementing the collector, ranking pipeline, scheduler, and private feed in your environment.
 
-## Development
+Your agent should first show you a **sample signal** with a source link, a reason it matches your context, and a possible next step. After you approve a limited live run, verify that a message reaches your Telegram chat and opens the correct card. Then enable the schedule. The [acceptance checks](docs/architecture.md#acceptance-checks) cover retries and delivery.
 
-Run `make check` with Python 3.11 or later. For Todo, see the [vendored plugin notes](vendor/todo/README.md). See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [LICENSE](LICENSE).
+## What a signal looks like
 
-The Context Radar files are MIT-licensed. The localized Todo plugin retains its [upstream MIT license](vendor/todo/LICENSE).
+> **A new AI SDK adds resumable agent jobs.**
+>
+> **Why it matters to you** · Your research worker currently restarts long jobs after a crash.
+>
+> **What to try** · Run one existing job with a forced restart and check whether it resumes without repeating completed work.
+
+An actual signal includes links to its evidence. This example is illustrative.
+
+## How the radar works
+
+1. **Monitor X and Reddit around the clock.** Collect available posts from your X follows and approved Reddit communities. Once scheduled, the radar checks for updates at the cadence you set, even when you are offline.
+2. **Filter the noise.** Group posts about the same event across sources and keep the evidence links. Rank candidates by relevance to your current work and interests, novelty, impact, and what it would take to verify them.
+3. **Read what matters to you.** Browse the private feed anytime, get selected signals in Telegram, and rate them to inform later rankings.
+4. **Go deeper on demand.** Ask your agent to check the primary source and community reaction and propose concrete ways to use the finding. In BB, the action creates a Todo and research thread, sends a short Telegram summary with a link to the full report, and closes the Todo after Telegram accepts the summary.
+
+The setup can also sync your X bookmarks, posts, available replies, and engagement snapshots to your knowledge store for later search.
+
+## Configuration
+
+- **Topics.** Use AI as a starting point or define another topic in plain language. Choose which sources and themes belong in the radar.
+- **Context.** Approve the projects, threads, notes, or knowledge sources the radar can read. The context reader and knowledge writer can use different stores.
+- **Models.** Use a compatible local or hosted model from your agent environment. Choose models per stage without changing the source or delivery adapters.
+- **Access.** Configure authorized read access for the sources you enable, your Telegram bot and private chat, and an execution host for scheduled runs. Collection follows source permissions, available history, and rate limits. Keep credentials in your workspace's secrets manager. The example configuration leaves scheduling and delivery off until setup.
+
+## Repository guide
+
+- [PROMPT.md](PROMPT.md) is the agent's installation entry point.
+- [config.example.toml](config.example.toml) lists the settings your agent fills in for your deployment.
+- [Architecture](docs/architecture.md) defines source, context, model, and delivery contracts.
+- [Telegram setup](docs/delivery.md) explains bot access, Mini App links, and delivery verification.
+- [BB Todo](vendor/todo/README.md) documents the bundled task plugin.
+
+## Contributing and license
+
+Run `make check` from the repository root. See [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md). Context Radar is [MIT-licensed](LICENSE). The bundled Todo plugin retains its [upstream MIT license](vendor/todo/LICENSE).
