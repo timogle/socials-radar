@@ -12,7 +12,7 @@ Send this to an agent with access to your workspace and this repository.
 
 > Set up Context Radar for me from https://github.com/con8ntent-jpg/context-radar. Read PROMPT.md first. Start with AI and use my approved projects, notes, and interests to rank signals. Ask me which X and Reddit sources to connect, what context you may use, and where to deliver results in Telegram. Use the model available in this workspace. Show me a sample signal and verify the first delivery before enabling 24/7 monitoring.
 
-Start in BB or another coding agent that can read the repo, edit your workspace, and run setup commands. The [installation prompt](PROMPT.md) guides the agent through configuring or implementing the collector, ranking pipeline, scheduler, and private feed in your environment.
+Start in Claude Code, Codex, BB, or another coding agent that can read the repo, edit your workspace, and run setup commands. The [installation prompt](PROMPT.md) guides the agent through configuring or implementing the collector, ranking pipeline, scheduler, and private feed in your environment.
 
 Your agent should first show you a **sample signal** with a source link, a reason it matches your context, and a possible next step. After you approve a limited live run, verify that a message reaches your Telegram chat and opens the correct card. Then enable the schedule. The [acceptance checks](docs/architecture.md#acceptance-checks) cover retries and delivery.
 
@@ -31,7 +31,7 @@ An actual signal includes links to its evidence. This example is illustrative.
 1. **Monitor X and Reddit around the clock.** Collect available posts from your X follows and approved Reddit communities. Once scheduled, the radar checks for updates at the cadence you set, even when you are offline.
 2. **Filter the noise.** Group posts about the same event across sources and keep the evidence links. Rank candidates by relevance to your current work and interests, novelty, impact, and what it would take to verify them.
 3. **Read what matters to you.** Browse the private feed anytime, get selected signals in Telegram, and rate them to inform later rankings.
-4. **Go deeper on demand.** Ask your agent to check the primary source and community reaction and propose concrete ways to use the finding. In BB, the action creates a Todo and research thread, sends a short Telegram summary with a link to the full report, and closes the Todo after Telegram accepts the summary.
+4. **Go deeper on demand.** Ask your agent to check the primary source and community reaction and propose concrete ways to use the finding. The action creates a Todo task and starts research through your configured agent. It sends a Telegram summary with a link to the full report and closes the task after Telegram accepts the summary.
 
 The setup can also sync your X bookmarks, posts, available replies, and engagement snapshots to your knowledge store for later search.
 
@@ -48,7 +48,7 @@ The setup can also sync your X bookmarks, posts, available replies, and engageme
 - [config.example.toml](config.example.toml) lists the settings your agent fills in for your deployment.
 - [Architecture](docs/architecture.md) defines source, context, model, and delivery contracts.
 - [Telegram setup](docs/delivery.md) explains bot access, Mini App links, and delivery verification.
-- [BB Todo](vendor/todo/README.md) documents the bundled task plugin.
+- [Todo setup](docs/todo.md) explains how Claude Code, Codex, and BB can run the same Todo CLI. BB can also use its native sidebar plugin.
 
 ## Contributing and license
 

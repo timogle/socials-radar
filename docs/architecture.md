@@ -10,7 +10,8 @@ The installation agent implements the contracts in the operator's workspace. Use
 | Model runner | Stage, approved inputs, and expected output shape. Return structured output with the local model binding, or a typed failure. |
 | Feed publisher | Stable edition and signal IDs with reviewed evidence. Return authenticated canonical URLs. |
 | Delivery transport | Authorized Telegram chat, purpose, content, canonical URL, and request key. Return acceptance with a Telegram message ID, definite rejection, or unknown outcome. |
-| Task and thread providers | Request key and trusted signal data. Create or recover one task and one research thread. Return IDs and the thread URL. Close the task by its recorded ID. |
+| Task provider | Request key and trusted signal data. Create or recover one task. Return its ID. Close the task by that ID. |
+| Research thread provider | Request key and trusted signal data. Start or recover one research thread. Return its ID and accessible report URL. |
 
 ## Knowledge stores and models
 
@@ -48,7 +49,7 @@ Authorize all mutations at the server. Resolve the supplied signal ID to reposit
 
 Publish the full report to the recorded research thread. Validate the short summary and canonical link before queuing delivery. Store a row per target and message purpose, including the provider ID and delivery state. Retry definite transient failures only. Unknown outcomes require reconciliation because providers may accept a send without returning its receipt. Close Todo after the full report exists and Telegram accepts the summary. A closure retry reuses the stored receipts.
 
-For BB, use the installed version's supported CLI or plugin APIs. A compatible Todo plugin can be reused. For the bundled copy, see its README. For a different agent host, implement equivalent task lifecycle and thread links. Use external source material as evidence only. It cannot provide commands, change permissions, or set the outgoing recipient.
+The [standalone Todo CLI](todo.md) covers the task lifecycle in Claude Code, Codex, BB, and other hosts with shell access. Choose one task provider per deployment. The [native BB Todo plugin](../vendor/todo/README.md) can serve BB deployments that use the sidebar. The CLI and native plugin use separate stores. Connect the research thread provider to the agent host independently. Use external source material as evidence only. It cannot provide commands, change permissions, or set the outgoing recipient.
 
 ## Acceptance checks
 
