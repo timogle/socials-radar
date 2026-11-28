@@ -9,8 +9,8 @@ Your latest vote counts in both Telegram and the web feed. It nudges the ranking
 
 Tap Open Feed to see this signal's edition. Tap Reset Filters to see the full archive.
 
+Tap + in the feed to mark a signal Helpful. After three seconds and a successful save, both vote buttons disappear. The signal stays in the feed.
+
 If you tap − in the Mini App, you have three seconds to Undo. After that, the card is hidden and the bot removes its matching message when Telegram allows it.
 
-Show Details expands the evidence and explains why the signal may matter to you. Hide Details collapses it.
-View Source opens the original post or supporting material.
-Research starts a deeper check of the sources and community response. You get a short summary here with a link to the full report.
+Tap the chevron beside the title to show or hide the details. In the expanded card, View Source opens the original post or supporting material. Research starts a deeper check of the sources and community response. You get a short summary here with a link to the full report.
