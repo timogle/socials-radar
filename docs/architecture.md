@@ -43,6 +43,12 @@ Extract candidate AI events from a closed window. Cluster duplicates within and 
 
 Publish a stable edition before sending notifications. The authenticated feed shows all published history with newest editions first by default, edition boundaries, expandable evidence, source links, rating controls, and a research action. A [signal deep link](delivery.md#link-to-a-signal-in-the-feed) focuses one card within that archive while retaining access to the other editions. The same owner-scoped rating record serves both web and Telegram. Use one scheduler lock per collection scope. Keep separate state for publication and delivery, suppress empty sends, and record enough detail to resume partial runs. Schedule in the operator's time zone. Retain incident records after bounded retries and route alerts using the operator's settings.
 
+## Feedback and ranking
+
+Store the owner's latest vote for each signal. Use the same record for the web feed and Telegram. A repeat of the same vote leaves the score unchanged. Switching the vote replaces it.
+
+Use votes as a bounded preference signal in subsequent ranking runs. A positive vote raises the relevance of candidates with similar topics or project matches, and a negative vote lowers it. A single negative vote does not mute a topic or source. Continue to weigh current context, timeliness, and evidence. Leave the source material and published editions intact. Record which preferences influenced ranking so the effect can be checked with a replay.
+
 ## Research lifecycle
 
 Authorize all mutations at the server. Resolve the supplied signal ID to repository-owned data. Create a normal-priority task with the title, summary, and source URL, then spawn a research thread. Persist both IDs in a durable request record keyed by the owner, edition, and signal. Reconcile unknown side effects before repeating them. Show progress and a copyable research prompt if the action fails.
@@ -57,6 +63,7 @@ The [standalone Todo CLI](todo.md) covers the task lifecycle in Claude Code, Cod
 - Replay the same Reddit page twice, then simulate a rate limit after one committed page. Verify the community resumes at its checkpoint and X can still complete. Check that an X post and a Reddit post covering the same release create one signal with distinct source references. Remove Reddit evidence when the source record is removed.
 - Prove context isolation between two test principals. Run the same event set with two approved profiles. Check differing relevance explanations and the absence of cross-profile leakage.
 - Verify the authenticated feed in a real browser. Seed multiple editions and follow a Telegram deep link to a signal outside the newest edition. Verify the target is visible and other editions remain reachable. Repeat with a legacy URL during upgrades. Check ratings, expired sessions, and denied writes from an unauthorized account.
+- Replay a fixed candidate set after a positive vote and after replacing it with a negative vote. Verify that similar candidates move in the expected direction, that repeating a vote has no extra effect, and that both surfaces show the same rating.
 - Send a test signal and research summary to an approved Telegram chat. Verify that their links open the correct signal and thread. Check failure states and ambiguous-send reconciliation.
 - Click the research action twice. Expect one task and one thread, the full report in the thread, and one short summary in Telegram. Simulate Todo closure failure. Retrying must leave the original Telegram message unchanged.
 - Check cost and coverage on a limited live window, then prove the scheduler resumes without overlapping jobs. Record test output and any unmet capability before enabling unattended operation.

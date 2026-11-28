@@ -47,7 +47,7 @@ The setup can also sync your X bookmarks, posts, available replies, and engageme
 - [PROMPT.md](PROMPT.md) is the agent's installation entry point.
 - [config.example.toml](config.example.toml) lists the settings your agent fills in for your deployment.
 - [Architecture](docs/architecture.md) defines source, context, model, and delivery contracts.
-- [Telegram setup](docs/delivery.md) explains bot access, Mini App links, and delivery verification.
+- [Telegram setup](docs/delivery.md) explains the `/start` welcome message, signal actions, Mini App links, and delivery verification.
 - [Todo setup](docs/todo.md) explains how Claude Code, Codex, and BB can run the same Todo CLI. BB can also use its native sidebar plugin.
 
 ## Contributing and license

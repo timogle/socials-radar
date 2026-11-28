@@ -8,3 +8,8 @@
 
 - Use a Python CLI with a workspace-owned SQLite file. Keep the optional BB provider and its storage separate. A shared service would introduce hosting and authentication requirements for an otherwise local task list.
 - Implement the JSON task lifecycle and idempotent add, then verify it through subprocess tests and the terminal interface. Document direct invocation from any agent host in parallel.
+
+## English interface and Telegram introduction
+
+- Audit tracked files and localized UI, including locale-specific date formatting.
+- Define the shared English action labels and configurable Telegram welcome text. Verify template loading and document the deployment checks for the command and ranking feedback.

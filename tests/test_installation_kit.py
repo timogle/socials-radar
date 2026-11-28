@@ -11,7 +11,11 @@ class InstallationKitTests(unittest.TestCase):
     def test_example_config_requires_setup_before_external_work(self):
         with (ROOT / "config.example.toml").open("rb") as config_file:
             config = tomllib.load(config_file)
-        self.assertEqual(config["delivery"], {"telegram": {"enabled": False}})
+        self.assertEqual(set(config["delivery"]), {"telegram"})
+        telegram = config["delivery"]["telegram"]
+        self.assertFalse(telegram["enabled"])
+        template = (ROOT / telegram["start_message_file"]).read_text().strip()
+        self.assertTrue(0 < len(template) <= 4096)
         self.assertFalse(config["schedule"]["enabled"])
         self.assertFalse(config["sources"]["reddit"]["enabled"])
 

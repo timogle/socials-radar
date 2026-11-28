@@ -20,6 +20,7 @@ discover_subscriptions = false
 
 [delivery.telegram]
 enabled = false
+start_message_file = "templates/telegram-start.txt"
 
 [schedule]
 enabled = false
