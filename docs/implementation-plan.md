@@ -22,3 +22,7 @@
 ## Mini App interaction update
 
 - Update the install prompt, feed contract, and welcome message together. Preserve legacy links and test the selected edition, filter reset, and synchronized dismissal during deployment.
+
+## English date fields
+
+- Keep date range entry and validation in English in web and Mini App clients. Verify the hint, range, and reset in a non-English browser locale.
