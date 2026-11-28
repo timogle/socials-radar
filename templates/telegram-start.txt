@@ -7,7 +7,9 @@ Context Radar checks your selected X accounts and Reddit communities on a schedu
 
 Your latest vote counts in both Telegram and the web feed. It nudges the ranking of similar future signals. Relevance, timeliness, and evidence still matter.
 
-Tap Open Feed to find this signal in your full feed.
+Tap Open Feed to see this signal's edition. Tap Reset Filters to see the full archive.
+
+If you tap − in the Mini App, you have three seconds to Undo. After that, the card is hidden and the bot removes its matching message when Telegram allows it.
 
 Show Details expands the evidence and explains why the signal may matter to you. Hide Details collapses it.
 View Source opens the original post or supporting material.

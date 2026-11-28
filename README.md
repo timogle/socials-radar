@@ -30,7 +30,7 @@ An actual signal includes links to its evidence. This example is illustrative.
 
 1. **Monitor X and Reddit around the clock.** Collect available posts from your X follows and approved Reddit communities. Once scheduled, the radar checks for updates at the cadence you set, even when you are offline.
 2. **Filter the noise.** Group posts about the same event across sources and keep the evidence links. Rank candidates by relevance to your current work and interests, novelty, impact, and what it would take to verify them.
-3. **Read what matters to you.** Browse the private feed anytime and get selected signals in Telegram. Each signal link opens the card inside your full feed. Rate signals to inform later rankings.
+3. **Read what matters to you.** Browse the private feed anytime and get selected signals in Telegram. Telegram opens the selected signal's edition. Use **Reset Filters** to return to the full archive. Rate signals to inform later rankings or dismiss a signal from the Mini App.
 4. **Go deeper on demand.** Ask your agent to check the primary source and community reaction and propose concrete ways to use the finding. The action creates a Todo task and starts research through your configured agent. It sends a Telegram summary with a link to the full report and closes the task after Telegram accepts the summary.
 
 The setup can also sync your X bookmarks, posts, available replies, and engagement snapshots to your knowledge store for later search.
