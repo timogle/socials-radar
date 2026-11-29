@@ -1,8 +1,8 @@
-# Context Radar
+# Socials Radar
 
 **Your 24/7 personal radar for X and Reddit.**
 
-Context Radar finds early AI signals in the accounts and communities you choose, then ranks them against your projects, research, and interests. Get a private feed and Telegram alerts that explain what happened, why it matters to you, and what you could do next.
+Socials Radar finds early AI signals in the accounts and communities you choose, then ranks them against your projects, research, and interests. Get a private feed and Telegram alerts that explain what happened, why it matters to you, and what you could do next.
 
 **Any model. Any topic. Any context.** Start with AI releases, research, and developer tools. Change the topic whenever your interests change. Use your preferred model and the context you approve, whether it lives in project files, agent threads, a Markdown vault, or a knowledge base.
 
@@ -10,7 +10,7 @@ Context Radar finds early AI signals in the accounts and communities you choose,
 
 Send this to an agent with access to your workspace and this repository.
 
-> Set up Context Radar for me from https://github.com/timogle/X-radar. Read PROMPT.md first. Start with AI and use my approved projects, notes, and interests to rank signals. Ask me which X and Reddit sources to connect, what context you may use, and where to deliver results in Telegram. Use the model available in this workspace. Show me a sample signal and verify the first delivery before enabling 24/7 monitoring.
+> Set up Socials Radar for me from https://github.com/timogle/socials-radar. Read PROMPT.md first. Start with AI and use my approved projects, notes, and interests to rank signals. Ask me which X and Reddit sources to connect, what context you may use, and where to deliver results in Telegram. Use the model available in this workspace. Show me a sample signal and verify the first delivery before enabling 24/7 monitoring.
 
 Start in Claude Code, Codex, BB, or another coding agent that can read the repo, edit your workspace, and run setup commands. The [installation prompt](PROMPT.md) guides the agent through configuring or implementing the collector, ranking pipeline, scheduler, and private feed in your environment.
 
@@ -52,4 +52,4 @@ The setup can also sync your X bookmarks, posts, available replies, and engageme
 
 ## Contributing and license
 
-Run `make check` from the repository root. See [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md). Context Radar is [MIT-licensed](LICENSE). The bundled Todo plugin retains its [upstream MIT license](vendor/todo/LICENSE).
+Run `make check` from the repository root. See [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md). Socials Radar is [MIT-licensed](LICENSE). The bundled Todo plugin retains its [upstream MIT license](vendor/todo/LICENSE).
